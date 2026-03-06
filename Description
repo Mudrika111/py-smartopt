@@ -1,0 +1,1 @@
+Built as part of a compiler design course. Implements AST-based constant folding, loop unrolling, and control flow graph analysis in Python.

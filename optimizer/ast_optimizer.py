@@ -204,22 +204,27 @@ class ASTOptimizer:
     """
     Main optimizer that applies all transformations in sequence.
 
+    The fold and unroll flags let the heuristic learner control
+    which optimizations are actually applied based on past results.
+
     Usage:
-        optimizer = ASTOptimizer(source_code)
+        optimizer = ASTOptimizer(source_code, fold=True, unroll=True)
         result = optimizer.optimize()
         print(result.optimized_source)
         print(result.report())
     """
 
-    def __init__(self, source: str):
+    def __init__(self, source: str, fold: bool = True, unroll: bool = True):
         self.original_source = textwrap.dedent(source).strip()
         self.optimized_source = None
         self.original_ast = None
         self.optimized_ast = None
-        self.changes = []  # Log of what was changed
+        self.fold   = fold    # Whether to apply constant folding
+        self.unroll = unroll  # Whether to apply loop unrolling
+        self.changes = []     # Log of what was changed
 
     def optimize(self) -> "ASTOptimizer":
-        """Run all optimization passes and return self for chaining."""
+        """Run optimization passes based on which flags are enabled."""
 
         # Step 1: Parse source into AST
         self.original_ast = ast.parse(self.original_source)
@@ -227,9 +232,21 @@ class ASTOptimizer:
         # Step 2: Count nodes before optimization
         nodes_before = self._count_nodes(self.original_ast)
 
-        # Step 3: Apply transformations
-        tree = ConstantFolder().visit(ast.parse(self.original_source))
-        tree = LoopUnroller().visit(tree)
+        # Step 3: Apply only the transformations that are enabled
+        tree = ast.parse(self.original_source)
+
+        if self.fold:
+            tree = ConstantFolder().visit(tree)
+            self.changes.append("constant_folding  : APPLIED")
+        else:
+            self.changes.append("constant_folding  : SKIPPED (learner said not worth it)")
+
+        if self.unroll:
+            tree = LoopUnroller().visit(tree)
+            self.changes.append("loop_unrolling    : APPLIED")
+        else:
+            self.changes.append("loop_unrolling    : SKIPPED (learner said not worth it)")
+
         ast.fix_missing_locations(tree)
 
         self.optimized_ast = tree

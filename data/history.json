@@ -1,0 +1,16 @@
+{
+    "constant_folding": {
+        "runs": 2,
+        "safe_runs": 2,
+        "total_speedup": 2.776223022240206,
+        "avg_speedup": 1.388111511120103,
+        "recommended": true
+    },
+    "loop_unrolling": {
+        "runs": 2,
+        "safe_runs": 2,
+        "total_speedup": 2.776223022240206,
+        "avg_speedup": 1.388111511120103,
+        "recommended": true
+    }
+}

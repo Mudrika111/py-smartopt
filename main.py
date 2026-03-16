@@ -6,7 +6,7 @@ Py-SmartOpt | Final Runner — Step 5
 This is the COMPLETE pipeline. It runs all 5 modules in order:
 
     1. CFG Analyzer  -> maps code paths, checks safety
-    2. AST Optimizer -> applies constant folding + loop unrolling
+    2. AST Optimizer -> applies constant folding + loop unrolling  .
     3. Validator     -> confirms output is identical before/after
     4. Profiler      -> measures actual speed improvement
     5. Learner       -> records results, updates recommendations
